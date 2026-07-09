@@ -1,2 +1,15 @@
+Local run:
+cd Laptop-main
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe train_model.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+Render deploy:
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint from this repo, or create a Web Service using the settings below.
+3. Build command:
+   pip install -r requirements.txt && python train_model.py
+4. Start command:
+   streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
 

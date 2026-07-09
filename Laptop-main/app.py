@@ -5,6 +5,12 @@ import pickle
 import re
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "model.pkl"
+LABEL_ENCODERS_PATH = BASE_DIR / "label_encoders.pkl"
+FEATURE_COLUMNS_PATH = BASE_DIR / "feature_columns.pkl"
+DATA_PATH = BASE_DIR / "laptop_data.csv"
+
 # Page configuration
 st.set_page_config(
     page_title="Laptop Price Predictor",
@@ -43,11 +49,11 @@ st.markdown("""
 def load_model():
     """Load the trained model and encoders"""
     try:
-        with open('model.pkl', 'rb') as f:
+        with MODEL_PATH.open('rb') as f:
             model = pickle.load(f)
-        with open('label_encoders.pkl', 'rb') as f:
+        with LABEL_ENCODERS_PATH.open('rb') as f:
             label_encoders = pickle.load(f)
-        with open('feature_columns.pkl', 'rb') as f:
+        with FEATURE_COLUMNS_PATH.open('rb') as f:
             feature_columns = pickle.load(f)
         return model, label_encoders, feature_columns
     except FileNotFoundError:
@@ -254,7 +260,7 @@ def main():
     
     # Load unique values from dataset for dropdowns
     try:
-        df_sample = pd.read_csv('laptop_data.csv')
+        df_sample = pd.read_csv(DATA_PATH)
         companies = sorted(df_sample['Company'].unique().tolist())
         types = sorted(df_sample['TypeName'].unique().tolist())
         opsys = sorted(df_sample['OpSys'].unique().tolist())
@@ -399,11 +405,10 @@ def main():
     # Data preview section
     with st.expander("📋 View Sample Data"):
         try:
-            df_preview = pd.read_csv('laptop_data.csv')
+            df_preview = pd.read_csv(DATA_PATH)
             st.dataframe(df_preview.head(10), use_container_width=True)
         except:
             st.write("Unable to load dataset preview.")
 
 if __name__ == "__main__":
     main()
-

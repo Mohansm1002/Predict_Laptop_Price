@@ -2,12 +2,19 @@ import pandas as pd
 import numpy as np
 import re
 import pickle
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import warnings
 warnings.filterwarnings('ignore')
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_PATH = BASE_DIR / "laptop_data.csv"
+MODEL_PATH = BASE_DIR / "model.pkl"
+LABEL_ENCODERS_PATH = BASE_DIR / "label_encoders.pkl"
+FEATURE_COLUMNS_PATH = BASE_DIR / "feature_columns.pkl"
 
 def extract_ram_gb(ram_str):
     """Extract RAM in GB from string like '8GB'"""
@@ -210,7 +217,7 @@ def preprocess_data(df):
 def train_model():
     """Train the machine learning model"""
     print("Loading data...")
-    df = pd.read_csv('laptop_data.csv')
+    df = pd.read_csv(DATA_PATH)
     
     print(f"Dataset shape: {df.shape}")
     print(f"Columns: {list(df.columns)}")
@@ -261,13 +268,13 @@ def train_model():
     
     # Save model and encoders
     print("\nSaving model and encoders...")
-    with open('model.pkl', 'wb') as f:
+    with MODEL_PATH.open('wb') as f:
         pickle.dump(model, f)
     
-    with open('label_encoders.pkl', 'wb') as f:
+    with LABEL_ENCODERS_PATH.open('wb') as f:
         pickle.dump(label_encoders, f)
     
-    with open('feature_columns.pkl', 'wb') as f:
+    with FEATURE_COLUMNS_PATH.open('wb') as f:
         pickle.dump(feature_columns, f)
     
     print("\nModel training completed! Files saved:")
@@ -277,4 +284,3 @@ def train_model():
 
 if __name__ == "__main__":
     train_model()
-
